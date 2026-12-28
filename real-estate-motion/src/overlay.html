@@ -1,0 +1,56 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;src:url(../public/cairo-arabic-wght-normal.woff2);font-weight:200 1000;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F}
+@font-face{font-family:Cairo;src:url(../public/cairo-latin-wght-normal.woff2);font-weight:200 1000}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#1C1A18;font-family:Cairo;color:#FFF1E2;position:relative}
+#bg,#end{position:absolute;inset:0;width:1080px;height:1920px}.a{position:absolute}
+#shade{position:absolute;inset:0 0 auto;height:900px;background:linear-gradient(#141210e0,#14121099 45%,#14121000)}
+.h{left:0;right:84px;text-align:right;font-weight:800;line-height:1.32}
+.w{display:inline-block;will-change:transform}
+.cu{background:linear-gradient(#F6D9BD 18%,#D9A37A 50%,#A9683C 84%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{right:88px;font-weight:600;font-size:46px;color:#FFF1E2}
+.pin{font-weight:800;font-size:50px;line-height:1;color:#FFF1E2;text-shadow:0 2px 14px #000c,0 0 4px #0009}
+#tag{left:0;right:0;bottom:150px;text-align:center;font-weight:600;font-size:29px;color:#FFF1E2;text-shadow:0 2px 12px #000}
+#end{background:radial-gradient(900px 700px at 50% 42%,#2b2420,#1C1A18 70%)}
+</style><body><img id="bg"><div id="shade"></div><div class="a" id="foot" style="left:0;right:0;bottom:0;height:460px;background:linear-gradient(transparent,#141210d0 62%,#141210e0)"></div><div id="ui"></div>
+<div id="end"><img id="logo" class="a" src="../public/touch-logo.png" style="width:760px;left:160px;top:640px">
+<div id="ln" class="a" style="height:4px;width:700px;right:190px;top:955px;background:#B8784A;transform-origin:right"></div>
+<div id="e1" class="a" style="left:0;right:0;top:1000px;text-align:center;font-weight:800;font-size:58px">موشن جرافيك لمشروعك العقاري</div>
+<div id="e2" class="a" style="left:0;right:0;top:1130px;text-align:center;font-weight:600;font-size:46px;color:#D9A37A">راسلينا خاص للطلب</div>
+<div id="e3" class="a" dir="ltr" style="left:0;right:0;top:1215px;text-align:center;font-weight:700;font-size:46px">@touch70007</div></div>
+<div id="intro" class="a" style="right:88px;top:240px"><img src="../public/touch-logo.png" style="width:300px;display:block"></div>
+<div id="tag" class="a">نموذج من تصميم تاتش، البيانات تجريبية&nbsp;&nbsp;<bdi dir="ltr">@touch70007</bdi></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=u=>u>=1?1:1-Math.pow(2,-10*u),inn=u=>u*u*u,$=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+// t0 in, t1 out; words rise with stagger
+const T=[
+ {a:.9,b:4.5,top:375,size:112,l:['كل بيت','*يبدأ بخط']},
+ {a:5.0,b:9.25,top:250,size:104,l:['والخط','*يصير بيت']},
+ {a:9.75,b:11.8,top:250,size:210,count:420,unit:'م²',sub:'مساحة البناء على ثلاثة أدوار',st:560},
+ {a:13.2,b:16.55,top:225,size:150,rooms:5,sub:'لكل غرفة شباكها وخزانتها',st:460},
+ {a:16.95,b:19.0,top:250,size:150,l:['*مسبح خاص'],sub:'قدّام الصالة مباشرة',st:485},
+ {a:20.2,b:24.2,top:270,size:220,l:['*فيلا ٠٧'],sub:'نوّرت، وجاهزة لأهلها',st:600}];
+const ui=$('ui');T.forEach((s,i)=>{let h='';
+ if(s.l)h=s.l.map(l=>{const c=l[0]=='*';return `<div>${l.replace('*','').split(' ').map(w=>`<span class="w ${c?'cu':''}">${w}</span>`).join(' ')}</div>`}).join('');
+ else if(s.count)h=`<span class="w cu n" style="font-variant-numeric:tabular-nums">٤٢٠</span> <span class="w" style="font-size:96px">${s.unit}</span>`;
+ else h=`<span class="w cu n">٥</span> <span class="w">غرف نوم</span>`;
+ ui.insertAdjacentHTML('beforeend',`<div class="a h" id="h${i}" style="top:${s.top}px;font-size:${s.size}px">${h}</div>`+(s.sub?`<div class="a sub" id="s${i}" style="top:${s.st}px">${s.sub}</div>`:''))});
+for(let i=0;i<5;i++)ui.insertAdjacentHTML('beforeend',`<div class="a pin" id="p${i}">${ar(i+1)}</div>`);
+const ent=(e,t,a,b,dy=60)=>{const u=out(cl((t-a)/.75)),x=inn(cl((t-b)/.3));e.style.opacity=u*(1-x);e.style.transform=`translateY(${(1-u)*dy-x*40}px) scale(${.94+.06*u})`};
+window.draw=async(t,src,an)=>{
+ const E=24.35,night=t>=E;$('bg').style.display=src?'':'none';if(src){$('bg').src=src;await $('bg').decode()}
+ $('shade').style.opacity=t<5?.35:.85;
+ T.forEach((s,i)=>{const on=t>=s.a&&t<s.b+.3,h=$('h'+i);h.style.display=on?'':'none';if(s.sub)$('s'+i).style.display=on?'':'none';if(!on)return;
+  h.querySelectorAll('.w').forEach((w,k)=>ent(w,t,s.a+k*.12,s.b+k*.03));if(s.sub)ent($('s'+i),t,s.a+.35,s.b,30);
+  const n=h.querySelector('.n');if(s.count)n.textContent=ar(Math.round(s.count*out(cl((t-s.a)/1.3))));
+  if(s.rooms)n.textContent=ar(cl(Math.floor((t-13.8)/.45)+1,1,5));});
+ for(let i=0;i<5;i++){const e=$('p'+i),a=13.8+i*.45,on=t>=a&&t<16.8&&an;e.style.display=on?'':'none';if(on){const u=out(cl((t-a)/.5)),x=cl((t-16.5)/.25);e.style.left=an[i][0]+'px';e.style.top=an[i][1]+'px';e.style.opacity=u*(1-x);e.style.transform=`translate(-50%,-50%) translateY(${(1-u)*24}px) scale(${1.5-.5*u})`}}
+ {const e=$('intro'),u=out(cl((t-.1)/.6)),x=inn(cl((t-4.5)/.3));e.style.opacity=t<5?u*(1-x):0;e.style.transform=`translateY(${(1-u)*24-x*40}px)`}
+ $('tag').style.opacity=.92*cl((t-.5)/.5)*(1-cl((t-24.1)/.3));
+ const q=cl((t-E)/.5);$('end').style.opacity=q*q*(3-2*q);$('end').style.display=night?'':'none';
+ if(night){const o=1-cl((t-28.3)/.45);
+  const lu=cl((t-24.55)/1.1),lg=$('logo');lg.style.opacity=out(lu)*o;lg.style.transform=`translateY(${(1-out(lu))*40}px) scale(${.92+.08*out(lu)+.006*(t-24.55)})`;
+  $('ln').style.transform=`scaleX(${out(cl((t-25.1)/.9))})`;$('ln').style.opacity=o;
+  [['e1',25.4],['e2',25.8],['e3',26.05]].forEach(([k,a])=>{ent($(k),t,a,28.3,34)})}
+};
+</script></body></html>
